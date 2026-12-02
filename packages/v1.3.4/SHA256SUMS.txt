@@ -1,0 +1,5 @@
+c387cd1722cc611da03e44972f09eb9a934ede3ec048e328e69b0b94bd18ad80  agent-skill-publisher-v1.3.4_standard.zip
+833cee47361020820e4565c455e7251a94f4c7cc0525ec428d3ae28576ee1290  agent-skill-publisher-v1.3.4_WorkBuddy_skill.zip
+c387cd1722cc611da03e44972f09eb9a934ede3ec048e328e69b0b94bd18ad80  agent-skill-publisher-v1.3.4_Trae_skill.zip
+3073b28c45b6c11b437345a2b253dd3ba749b0375ccd61df500eb27e466d6320  agent-skill-publisher-v1.3.4_AgentSkills_folder.zip
+4030006651690a6b2dcbdfebb6714d38e656e41393948f76c43e35d90abf4726  agent-skill-publisher-v1.3.4_WorkBuddy_expert.zip
