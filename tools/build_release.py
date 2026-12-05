@@ -26,9 +26,11 @@ def main():
     dist.mkdir(parents=True, exist_ok=True)
     reports = []
     profiles = {'standard': 'standard', 'workbuddy': 'WorkBuddy_skill', 'trae': 'Trae_skill', 'folder': 'AgentSkills_folder'}
-    targets = [dist / f'{SKILL.name}-v{version}_{suffix}.zip' for suffix in profiles.values()]
-    targets.append(dist / f'{SKILL.name}-v{expert_version}_WorkBuddy_expert.zip')
-    for target in targets:
+    aliases = {dist / f'{SKILL.name}-v{version}_{suffix}.zip': f'{SKILL.name}-latest_{suffix}.zip'
+               for suffix in profiles.values()}
+    expert_output = dist / f'{SKILL.name}-v{expert_version}_WorkBuddy_expert.zip'
+    aliases[expert_output] = f'{SKILL.name}-latest_WorkBuddy_expert.zip'
+    for target in [*aliases, *(dist / name for name in aliases.values())]:
         pub.output_preflight(target, [SKILL, ROOT / 'expert'])
     # A reviewed local source is staged with its license. No source files are rewritten.
     # Antivirus/indexers can briefly lock new ZIPs on Windows; leftover scratch
@@ -59,7 +61,6 @@ def main():
             output.with_suffix(output.suffix + '.report.json').write_text(
                 json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             reports.append(report)
-        expert_output = dist / f'{SKILL.name}-v{expert_version}_WorkBuddy_expert.zip'
         report = pub.build_expert(ROOT / 'expert/config.json', ROOT / 'expert/agent.md',
                                   ROOT / 'expert/avatar.png', expert_output, [source])
         expert_files = pub.load_files(expert_output)
@@ -77,14 +78,25 @@ def main():
         report.update(embedded_skill_byte_identical=True, packaged_cli_smoke='passed')
         expert_output.with_suffix('.zip.report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         reports.append(report)
-    manifest = {'artifact_role': 'release-manifest', 'importable_workflow': False,
+    pair = pub.compare_skill_packages(dist / f'{SKILL.name}-v{version}_WorkBuddy_skill.zip', expert_output)
+    pub.need(pair['passed'], f'WorkBuddy standalone and embedded skill differ: {pair}')
+    for report in reports:
+        source_zip = dist / report['zip']
+        report['latest_asset'] = aliases[source_zip]
+        with source_zip.open('rb') as original, (dist / report['latest_asset']).open('xb') as alias:
+            shutil.copyfileobj(original, alias)
+    checksums = dist / 'SHA256SUMS.txt'
+    checksums.write_text(''.join(f'{r["sha256"]}  {r[key]}\n'
+                                 for r in reports for key in ('zip', 'latest_asset')), encoding='utf-8', newline='\n')
+    subprocess.run([sys.executable, str(SKILL / 'scripts/check_release_downloads.py'), str(ROOT / 'README.md'),
+                    'EnderZhou/agent-skill-publisher', str(checksums)], check=True, stdout=subprocess.DEVNULL)
+    manifest = {'workbuddy_pair': pair, 'artifact_role': 'release-manifest', 'importable_workflow': False,
                 'name': SKILL.name, 'version': version, 'expert_version': expert_version,
                 'build_id': meta.get('build_id'), 'release_date': meta['release_date'],
                 'repository': 'https://github.com/EnderZhou/agent-skill-publisher',
                 'client_import': 'not_verified', 'packages': reports}
     for file in (ROOT / 'latest.json', dist / 'manifest.json'):
-        file.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    (dist / 'SHA256SUMS.txt').write_text(''.join(f'{x["sha256"]}  {x["zip"]}\n' for x in reports), encoding='utf-8')
+        file.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({'version': version, 'packages': len(reports), 'static_validation': 'passed'}, ensure_ascii=False))
 
 

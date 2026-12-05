@@ -3,7 +3,7 @@ name: agent-skill-publisher
 description: 创建、更新、检查和打包可分发的 Agent 技能与 WorkBuddy 专家，适配 WorkBuddy、Trae、Codex、Claude Code、Cursor、GitHub Copilot、Hermes 的技能入口与资源结构，并按授权发布 GitHub。用于技能/专家制作、导入失败修复和跨客户端迁移；不用于开发普通业务工作流或仅修改应用文案。
 license: MIT
 metadata:
-  version: "1.3.4"
+  version: "1.3.5"
   author: EnderZhou
 ---
 
@@ -21,7 +21,7 @@ metadata:
 - 需要在 WorkBuddy 中边导入边测试时，读 [客户端更新与复验](references/workbuddy-client.md)。把目标用户的原题分别交给所要求的入口，跟踪实际答复、读取的资料以及尚未复验的项目。
 - 迁移到其他 Agent：读 [客户端适配矩阵](references/platforms.md)，确认客户端版本、入口和实际发现路径。Codex 元数据只在 Codex 适配中使用。
 - 目录改造、资源遗漏、脚本运行和包验证：读 [打包与验证](references/packaging.md)。
-- 新建开源项目、发布或更新 GitHub：读 [发布与回滚](references/releasing.md)。
+- 新建开源项目、发布 GitHub 或排查 README 下载 404 时，读 [发布与回滚](references/releasing.md)。其中的脚本可在上传前核对固定文件名，发布后验证公开下载内容。
 - 用实答改进技能或判断整体验收进度时，读 [证据与迭代](references/evidence-and-iteration.md)。按原题和入口核算覆盖，遇到评分与来源不符先复核判据。复测可用 [分阶段测试提示词](references/acceptance-prompts.md)。
 - 判断某条经验是否应成为规则：读 [故障案例与证据](references/lessons.md)。来源链接及核对日期见 [来源记录](assets/source-records.json)。
 

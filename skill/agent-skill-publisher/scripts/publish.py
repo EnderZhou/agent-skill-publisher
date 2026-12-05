@@ -230,17 +230,20 @@ def skill_info(files, profile='standard'):
     machine_name(text_field(meta, 'name'))
     need(len(text_field(meta, 'description')) <= 1024, 'Skill description exceeds 1024 characters')
     need(bool(body.strip()), 'Skill body is empty')
-    version = meta.get('version')
-    if isinstance(meta.get('metadata'), dict):
-        version = meta['metadata'].get('version', version)
+    manifest = {}
+    declarations = []
     if 'assets/skill-version.json' in files:
-        version_meta = json_object(files['assets/skill-version.json'], 'skill-version.json')
-        version = text_field(version_meta, 'version')
-        source_version = meta.get('metadata', {}).get('version') if isinstance(meta.get('metadata'), dict) else None
-        need(not source_version or source_version == version, 'Skill versions disagree')
-    if version:
-        need(isinstance(version, str) and SEMVER.fullmatch(version), 'Skill version must be a semver string')
-        need(not meta.get('version') or meta['version'] == version, 'Skill frontmatter/manifest version mismatch')
+        manifest = json_object(files['assets/skill-version.json'], 'skill-version.json')
+        declarations.append(('assets/skill-version.json', text_field(manifest, 'version')))
+    metadata = meta.get('metadata')
+    if isinstance(metadata, dict) and 'version' in metadata:
+        declarations.append(('SKILL.md metadata', metadata['version']))
+    if 'version' in meta:
+        declarations.append(('SKILL.md version', meta['version']))
+    version_source, version = declarations[0] if declarations else (None, None)
+    for _, value in declarations:
+        need(isinstance(value, str) and SEMVER.fullmatch(value), 'Skill version must be a semver string')
+        need(value == version, 'Skill frontmatter/manifest version mismatch')
     if profile == 'workbuddy':
         for key in WORKBUDDY_FIELDS:
             text_field(meta, key)
@@ -249,12 +252,11 @@ def skill_info(files, profile='standard'):
         need(all(len(name.split('/')) <= 2 for name in files),
              'WorkBuddy skill profile requires root files or directory/file; adapt deep resources in a separate source copy')
         version = meta['version']
-    manifest = json_object(files['assets/skill-version.json'], 'skill-version.json') if 'assets/skill-version.json' in files else {}
     identity = manifest.get('skill_name', manifest.get('name'))
     need(not identity or identity == meta['name'], 'Skill manifest/name mismatch')
     return {'name': meta['name'], 'version': version, 'build_id': manifest.get('build_id'),
             'local_revision': manifest.get('local_revision'), 'skill_entry': 'SKILL.md',
-            'version_source': 'assets/skill-version.json' if manifest else 'SKILL.md metadata'}
+            'version_source': version_source}
 
 
 def localized(config, key):
@@ -513,6 +515,8 @@ def package(source: Path, output: Path, profile, metadata=None, force=False):
         need(not any(k in market and market[k] != meta[k] for k in ('name', 'description')), 'Market metadata must not change skill identity/trigger')
         allowed = set(WORKBUDDY_FIELDS) - {'name', 'description'}
         need(not (set(market) - allowed), 'Market metadata contains unsupported fields')
+        if info['version'] is not None:
+            need(market.get('version') == info['version'], 'WorkBuddy/source version mismatch')
         meta.update(market)
         files['SKILL.md'] = encode_frontmatter(meta, body)
     elif profile == 'folder':

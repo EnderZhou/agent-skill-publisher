@@ -1,23 +1,39 @@
 {
+  "workbuddy_pair": {
+    "artifact_role": "skill-pair-comparison-report",
+    "importable_workflow": false,
+    "passed": true,
+    "name": "agent-skill-publisher",
+    "standalone_skill_version": "1.3.5",
+    "embedded_skill_version": "1.3.5",
+    "expert_version": "1.3.5",
+    "embedded_path": "skills/agent-skill-publisher",
+    "missing_from_expert": [],
+    "extra_in_expert": [],
+    "changed": [],
+    "entry_differences": [],
+    "target_import": "not_verified",
+    "target_invocation": "not_verified"
+  },
   "artifact_role": "release-manifest",
   "importable_workflow": false,
   "name": "agent-skill-publisher",
-  "version": "1.3.4",
-  "expert_version": "1.3.4",
-  "build_id": "1.3.4-20261202-release",
-  "release_date": "2026-12-02",
+  "version": "1.3.5",
+  "expert_version": "1.3.5",
+  "build_id": "1.3.5-20261205-release",
+  "release_date": "2026-12-05",
   "repository": "https://github.com/EnderZhou/agent-skill-publisher",
   "client_import": "not_verified",
   "packages": [
     {
       "name": "agent-skill-publisher",
-      "version": "1.3.4",
-      "build_id": "1.3.4-20261202-release",
-      "local_revision": "release-20261202",
+      "version": "1.3.5",
+      "build_id": "1.3.5-20261205-release",
+      "local_revision": "release-20261205",
       "skill_entry": "SKILL.md",
       "version_source": "assets/skill-version.json",
       "profile": "standard",
-      "files": 22,
+      "files": 23,
       "entry": "SKILL.md",
       "artifact_role": "package-validation-report",
       "importable_workflow": false,
@@ -32,21 +48,22 @@
         "Secret pattern scan is not a comprehensive audit",
         "Target platform acceptance not proven"
       ],
-      "sha256": "c387cd1722cc611da03e44972f09eb9a934ede3ec048e328e69b0b94bd18ad80",
-      "bytes": 285214,
-      "zip": "agent-skill-publisher-v1.3.4_standard.zip",
+      "sha256": "2c958d8f766aabec7613754ebea938e7b51a889a4200d705e6d9bde6cfe7a819",
+      "bytes": 287315,
+      "zip": "agent-skill-publisher-v1.3.5_standard.zip",
       "zip_readback": "passed",
-      "packaged_cli_smoke": "passed"
+      "packaged_cli_smoke": "passed",
+      "latest_asset": "agent-skill-publisher-latest_standard.zip"
     },
     {
       "name": "agent-skill-publisher",
-      "version": "1.3.4",
-      "build_id": "1.3.4-20261202-release",
-      "local_revision": "release-20261202",
+      "version": "1.3.5",
+      "build_id": "1.3.5-20261205-release",
+      "local_revision": "release-20261205",
       "skill_entry": "SKILL.md",
       "version_source": "assets/skill-version.json",
       "profile": "workbuddy",
-      "files": 22,
+      "files": 23,
       "entry": "SKILL.md",
       "artifact_role": "package-validation-report",
       "importable_workflow": false,
@@ -61,21 +78,22 @@
         "Secret pattern scan is not a comprehensive audit",
         "Target platform acceptance not proven"
       ],
-      "sha256": "833cee47361020820e4565c455e7251a94f4c7cc0525ec428d3ae28576ee1290",
-      "bytes": 285425,
-      "zip": "agent-skill-publisher-v1.3.4_WorkBuddy_skill.zip",
+      "sha256": "1ebad1b9626475eb802cc8ffcab5305d44c740668ce39d5f545c7195c963c1d7",
+      "bytes": 287525,
+      "zip": "agent-skill-publisher-v1.3.5_WorkBuddy_skill.zip",
       "zip_readback": "passed",
-      "packaged_cli_smoke": "passed"
+      "packaged_cli_smoke": "passed",
+      "latest_asset": "agent-skill-publisher-latest_WorkBuddy_skill.zip"
     },
     {
       "name": "agent-skill-publisher",
-      "version": "1.3.4",
-      "build_id": "1.3.4-20261202-release",
-      "local_revision": "release-20261202",
+      "version": "1.3.5",
+      "build_id": "1.3.5-20261205-release",
+      "local_revision": "release-20261205",
       "skill_entry": "SKILL.md",
       "version_source": "assets/skill-version.json",
       "profile": "trae",
-      "files": 22,
+      "files": 23,
       "entry": "SKILL.md",
       "artifact_role": "package-validation-report",
       "importable_workflow": false,
@@ -90,21 +108,22 @@
         "Secret pattern scan is not a comprehensive audit",
         "Target platform acceptance not proven"
       ],
-      "sha256": "c387cd1722cc611da03e44972f09eb9a934ede3ec048e328e69b0b94bd18ad80",
-      "bytes": 285214,
-      "zip": "agent-skill-publisher-v1.3.4_Trae_skill.zip",
+      "sha256": "2c958d8f766aabec7613754ebea938e7b51a889a4200d705e6d9bde6cfe7a819",
+      "bytes": 287315,
+      "zip": "agent-skill-publisher-v1.3.5_Trae_skill.zip",
       "zip_readback": "passed",
-      "packaged_cli_smoke": "passed"
+      "packaged_cli_smoke": "passed",
+      "latest_asset": "agent-skill-publisher-latest_Trae_skill.zip"
     },
     {
       "name": "agent-skill-publisher",
-      "version": "1.3.4",
-      "build_id": "1.3.4-20261202-release",
-      "local_revision": "release-20261202",
+      "version": "1.3.5",
+      "build_id": "1.3.5-20261205-release",
+      "local_revision": "release-20261205",
       "skill_entry": "SKILL.md",
       "version_source": "assets/skill-version.json",
       "profile": "folder",
-      "files": 22,
+      "files": 23,
       "entry": "agent-skill-publisher/SKILL.md",
       "artifact_role": "package-validation-report",
       "importable_workflow": false,
@@ -119,15 +138,16 @@
         "Secret pattern scan is not a comprehensive audit",
         "Target platform acceptance not proven"
       ],
-      "sha256": "3073b28c45b6c11b437345a2b253dd3ba749b0375ccd61df500eb27e466d6320",
-      "bytes": 286182,
-      "zip": "agent-skill-publisher-v1.3.4_AgentSkills_folder.zip",
+      "sha256": "d23eedbe916843e2513ec9b682a546b2df3f00cebf2b4e0e15cc821f983f17b5",
+      "bytes": 288327,
+      "zip": "agent-skill-publisher-v1.3.5_AgentSkills_folder.zip",
       "zip_readback": "passed",
-      "packaged_cli_smoke": "passed"
+      "packaged_cli_smoke": "passed",
+      "latest_asset": "agent-skill-publisher-latest_AgentSkills_folder.zip"
     },
     {
       "name": "skill-publisher-expert",
-      "version": "1.3.4",
+      "version": "1.3.5",
       "display_name_characters": {
         "zh": 11,
         "en": 11
@@ -135,9 +155,9 @@
       "embedded_skills": [
         {
           "name": "agent-skill-publisher",
-          "version": "1.3.4",
-          "build_id": "1.3.4-20261202-release",
-          "local_revision": "release-20261202",
+          "version": "1.3.5",
+          "build_id": "1.3.5-20261205-release",
+          "local_revision": "release-20261205",
           "skill_entry": "SKILL.md",
           "version_source": "assets/skill-version.json",
           "path": "skills/agent-skill-publisher"
@@ -155,7 +175,7 @@
         ]
       },
       "profile": "expert",
-      "files": 26,
+      "files": 27,
       "entry": ".codebuddy-plugin/plugin.json",
       "artifact_role": "package-validation-report",
       "importable_workflow": false,
@@ -170,13 +190,14 @@
         "Secret pattern scan is not a comprehensive audit",
         "Target platform acceptance not proven"
       ],
-      "sha256": "4030006651690a6b2dcbdfebb6714d38e656e41393948f76c43e35d90abf4726",
-      "bytes": 583939,
-      "zip": "agent-skill-publisher-v1.3.4_WorkBuddy_expert.zip",
+      "sha256": "9655521181516e561844808c7380f1458805bd576850f7b64e48ac40eadc5e9d",
+      "bytes": 586361,
+      "zip": "agent-skill-publisher-v1.3.5_WorkBuddy_expert.zip",
       "zip_readback": "passed",
       "selected_avatar_match": true,
       "embedded_skill_byte_identical": true,
-      "packaged_cli_smoke": "passed"
+      "packaged_cli_smoke": "passed",
+      "latest_asset": "agent-skill-publisher-latest_WorkBuddy_expert.zip"
     }
   ]
 }

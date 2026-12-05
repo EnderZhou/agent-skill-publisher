@@ -15,3 +15,5 @@
 根据普通用户任务、导出日志和真实产物提炼改进，先读references/evidence-and-iteration.md。区分代码、连线、最终回复及客户端运行证据；模型对比记录实际模型与任务条件，误归类轮次不计入结论。必要的故障变异要有同合同正样本，禁止将工具崩溃算作拦截。接口测试已有可信协议时优先API，未知实例才补证据。
 
 只提炼可复用的制作与交付经验，不把业务项目端点、凭据、原始日志或特定查询规则带进公开技能。必要检查通过后按用户授权交付或发布，分别报告本地、GitHub、WorkBuddy审核状态。
+
+发布 GitHub Release 时，从内置技能目录读取 `references/releasing.md`。用 `scripts/check_release_downloads.py` 核对 README 最新版直链、上传文件名和 SHA256 清单，发布后实测公开下载。

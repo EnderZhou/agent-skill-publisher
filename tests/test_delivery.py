@@ -118,3 +118,28 @@ class DeliveryTests(unittest.TestCase):
         files['assets/skill-version.json'] = b'{"name":"wrong-skill","version":"1.0.0"}'
         with self.assertRaisesRegex(pub.Invalid, 'manifest/name mismatch'):
             pub.validate(files, 'standard')
+
+    def test_market_cannot_replace_source_top_level_version(self):
+        meta, body = pub.frontmatter((self.source / 'SKILL.md').read_bytes())
+        meta['version'] = meta.pop('metadata')['version']
+        (self.source / 'SKILL.md').write_bytes(pub.encode_frontmatter(meta, body))
+        info = pub.skill_info(pub.load_files(self.source))
+        self.assertEqual(info['version_source'], 'SKILL.md version')
+        market = json.loads(self.market.read_text(encoding='utf-8'))
+        market['version'] = '2.0.0'
+        self.market.write_text(json.dumps(market), encoding='utf-8')
+        with self.assertRaisesRegex(pub.Invalid, 'WorkBuddy/source version mismatch'):
+            self.build('workbuddy')
+        self.assertFalse((self.root / 'test.zip').exists())
+
+    def test_pair_detects_stale_resource_with_same_version(self):
+        config, body, avatar, _ = self.expert_inputs()
+        expert = self.root / 'expert.zip'
+        pub.build_expert(config, body, avatar, expert, [self.source])
+        skill, _ = self.build('workbuddy')
+        self.assertTrue(pub.compare_skill_packages(skill, expert)['passed'])
+        (self.source / 'references/guide.md').write_text('Updated guide.')
+        other, _ = self.build('workbuddy', 'updated.zip')
+        result = pub.compare_skill_packages(other, expert)
+        self.assertFalse(result['passed'])
+        self.assertEqual(result['changed'], ['references/guide.md'])

@@ -2,11 +2,9 @@
 
 把实际工作经验整理成可复用技能，生成 **WorkBuddy 技能与专家**，并为 **Trae、Codex、Claude Code、Cursor、GitHub Copilot、Hermes** 准备合适的技能目录或导入包。
 
-本项目将技能编写、客户端适配、专家展示信息、包验证和 GitHub 发布经验集中维护。1.3.1 提供适用于各业务领域的 WorkBuddy 专家与技能导入、更新、调试及复验流程。1.2.0 补齐了 FastGPT、n8n 专家多轮实测中暴露的版本来源、头像随包、安装一致性、最终产物检查及证据收集经验。
+选择下表中与客户端导入入口对应的 ZIP。WorkBuddy 专家包内置完整技能及专家头像。
 
-[WorkBuddy 专家包](packages/v1.3.4/agent-skill-publisher-v1.3.4_WorkBuddy_expert.zip) · [WorkBuddy 独立技能包](packages/v1.3.4/agent-skill-publisher-v1.3.4_WorkBuddy_skill.zip)
-
-**版本：v1.3.4 · 许可证：MIT · 维护者：周鹏（EnderZhou）**
+**版本：v1.3.5 · 许可证：MIT · 维护者：周鹏（EnderZhou）**
 
 平台与能力简介：为 WorkBuddy、Trae、Codex、Claude Code、Cursor、GitHub Copilot、Hermes 等等平台制作 Skill 技能！把工作经验变成可复用技能，支持 WorkBuddy 专家生成、跨平台适配、打包校验、导入排错与 GitHub 发布。WorkBuddy 支持技能与专家；其余已列平台支持技能适配，其他平台按实际规范评估。
 
@@ -26,13 +24,13 @@
 
 从 [最新 Release](https://github.com/EnderZhou/agent-skill-publisher/releases/latest) 下载：
 
-| 文件后缀 | 用途 |
+| 最新版下载 | 用途 |
 | --- | --- |
-| `_WorkBuddy_expert.zip` | WorkBuddy **专家**上传入口，内置完整技能 |
-| `_WorkBuddy_skill.zip` | WorkBuddy **技能**上传入口，包含专用市场元数据 |
-| `_Trae_skill.zip` | Trae 技能上传候选包，根目录 SKILL.md |
-| `_AgentSkills_folder.zip` | 将其中 `agent-skill-publisher` 文件夹放入已确认的客户端 skills 目录 |
-| `_standard.zip` | 根入口通用源码资源包，供自行安装或再适配 |
+| [WorkBuddy 专家包](https://github.com/EnderZhou/agent-skill-publisher/releases/latest/download/agent-skill-publisher-latest_WorkBuddy_expert.zip) | WorkBuddy **专家**上传入口，内置完整技能 |
+| [WorkBuddy 独立技能包](https://github.com/EnderZhou/agent-skill-publisher/releases/latest/download/agent-skill-publisher-latest_WorkBuddy_skill.zip) | WorkBuddy **技能**上传入口，包含专用市场元数据 |
+| [Trae 技能包](https://github.com/EnderZhou/agent-skill-publisher/releases/latest/download/agent-skill-publisher-latest_Trae_skill.zip) | Trae 技能上传候选包，根目录 SKILL.md |
+| [Agent Skills 目录包](https://github.com/EnderZhou/agent-skill-publisher/releases/latest/download/agent-skill-publisher-latest_AgentSkills_folder.zip) | 将其中 `agent-skill-publisher` 文件夹放入已确认的客户端 skills 目录 |
+| [标准通用技能包](https://github.com/EnderZhou/agent-skill-publisher/releases/latest/download/agent-skill-publisher-latest_standard.zip) | 根入口通用源码资源包，供自行安装或再适配 |
 
 目录包常用安装位置见 [客户端矩阵](skill/agent-skill-publisher/references/platforms.md)。如使用 Codex 当前官方目录，可解压到 `~/.agents/skills/` 或项目 `.agents/skills/`；已有客户端以实际发现路径为准，避免重复安装。同一份目录包可用于多个支持标准目录的客户端，不需要仅改文件名生成多个假适配包。
 
