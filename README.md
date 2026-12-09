@@ -4,7 +4,7 @@
 
 选择下表中与客户端导入入口对应的 ZIP。WorkBuddy 专家包内置完整技能及专家头像。
 
-**版本：v1.3.6 · 许可证：MIT · 维护者：周鹏（EnderZhou）**
+**版本：v1.3.7 · 许可证：MIT · 维护者：周鹏（EnderZhou）**
 
 平台与能力简介：为 WorkBuddy、Trae、Codex、Claude Code、Cursor、GitHub Copilot、Hermes 等等平台制作 Skill 技能！把工作经验变成可复用技能，支持 WorkBuddy 专家生成、跨平台适配、打包校验、导入排错与 GitHub 发布。WorkBuddy 支持技能与专家；其余已列平台支持技能适配，其他平台按实际规范评估。
 

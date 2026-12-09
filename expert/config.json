@@ -1,6 +1,6 @@
 {
   "name": "skill-publisher-expert",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "description": "Build reusable Skills for WorkBuddy, Trae, Codex, Claude Code, Cursor, GitHub Copilot, Hermes and more. Generate WorkBuddy experts, adapt skill packages, troubleshoot imports and prepare GitHub releases. Additional platforms require compatibility assessment.",
   "author": {
     "name": "周鹏",
