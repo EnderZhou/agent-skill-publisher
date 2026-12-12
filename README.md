@@ -4,7 +4,7 @@
 
 选择下表中与客户端导入入口对应的 ZIP。WorkBuddy 专家包内置完整技能及专家头像。
 
-**版本：v1.3.7 · 许可证：MIT · 维护者：周鹏（EnderZhou）**
+**版本：v1.3.8 · 许可证：MIT · 维护者：周鹏（EnderZhou）**
 
 平台与能力简介：为 WorkBuddy、Trae、Codex、Claude Code、Cursor、GitHub Copilot、Hermes 等等平台制作 Skill 技能！把工作经验变成可复用技能，支持 WorkBuddy 专家生成、跨平台适配、打包校验、导入排错与 GitHub 发布。WorkBuddy 支持技能与专家；其余已列平台支持技能适配，其他平台按实际规范评估。
 
@@ -39,6 +39,14 @@
 > 使用 agent-skill-publisher，把我的经验整理为技能，为 WorkBuddy 生成技能和专家包，并检查是否满足上传要求。
 
 在 Codex 可显式调用 `$agent-skill-publisher`。不必先连接 GitHub 才能离线制作与检查。创建仓库和发布仅在用户授权时执行。
+
+## 持续迭代
+
+用[回归计划工具](skill/agent-skill-publisher/references/iteration-loop.md)把原题分到独立技能和专家两个入口。修改来源或提示词后，只将受影响的历史通过项重新排队。每次仍需按任务要求回访权威来源，并核对客户端最终答复。工具离线读取已判读的记录。
+
+```bash
+python -X utf8 skill/agent-skill-publisher/scripts/plan_checks.py skill/agent-skill-publisher/assets/checks.example.json
+```
 
 ## 命令行
 

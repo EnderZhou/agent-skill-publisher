@@ -75,7 +75,12 @@ def main():
         smoke = subprocess.run([sys.executable, '-X', 'utf8', str(unpacked / 'scripts/publish.py'),
                                 'check', str(unpacked)], capture_output=True, text=True, encoding='utf-8', timeout=30)
         pub.need(smoke.returncode == 0, 'Expert embedded CLI smoke failed: ' + smoke.stderr)
-        report.update(embedded_skill_byte_identical=True, packaged_cli_smoke='passed')
+        # Run the planning example shipped inside the actual embedded package.
+        check = subprocess.run([sys.executable, '-X', 'utf8', str(unpacked / 'scripts/plan_checks.py'),
+                                str(unpacked / 'assets/checks.example.json')],
+                               capture_output=True, text=True, encoding='utf-8', timeout=30, check=True)
+        pub.need(json.loads(check.stdout)['counts'] == {'untested': 4}, 'Unexpected example coverage')
+        report.update(planner_example='passed', embedded_skill_byte_identical=True, packaged_cli_smoke='passed')
         expert_output.with_suffix('.zip.report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         reports.append(report)
     pair = pub.compare_skill_packages(dist / f'{SKILL.name}-v{version}_WorkBuddy_skill.zip', expert_output)
