@@ -1,7 +1,7 @@
 {
   "name": "agent-skill-publisher",
-  "version": "1.3.8",
-  "release_date": "2026-12-12",
+  "version": "1.3.9",
+  "release_date": "2026-12-30",
   "author": "EnderZhou",
   "license": "MIT",
   "runtime": {
@@ -10,6 +10,6 @@
   },
   "network_required_for_local_packaging": false,
   "target_client_import": "not_verified",
-  "build_id": "1.3.8-20261212-release",
-  "local_revision": "release-20261212"
+  "build_id": "1.3.9-20261230-release",
+  "local_revision": "release-20261230"
 }

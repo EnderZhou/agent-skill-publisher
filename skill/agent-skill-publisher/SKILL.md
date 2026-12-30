@@ -3,7 +3,7 @@ name: agent-skill-publisher
 description: 创建、更新、检查和打包可分发的 Agent 技能与 WorkBuddy 专家，适配 WorkBuddy、Trae、Codex、Claude Code、Cursor、GitHub Copilot、Hermes 的技能入口与资源结构，并按授权发布 GitHub。用于技能/专家制作、导入失败修复和跨客户端迁移；不用于开发普通业务工作流或仅修改应用文案。
 license: MIT
 metadata:
-  version: "1.3.8"
+  version: "1.3.9"
   author: EnderZhou
 ---
 
@@ -66,3 +66,7 @@ python scripts/verify_install.py /path/to/release.zip /path/to/installed/expert 
 ## 完成标准
 
 按本次请求交付。制作分发包时给出目标入口、ZIP、SHA256 和验证记录；迭代既有技能时说明修复的实际问题、验证结果和待验范围。用户要求持续实测时，依据约定场景与入口的实答决定是否完成。更新本地安装时保留备份并避免重复发现。
+
+## 依赖与权利说明
+
+非官方技能打包与 WorkBuddy 专家生成工具。使用 Python 3.10+ 和 PyYAML，参考 https://agentskills.io/specification 。不包含目标客户端或平台授权。 原创部分采用 MIT。详见随包 NOTICE.txt。

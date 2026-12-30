@@ -1,0 +1,7 @@
+非官方技能打包与 WorkBuddy 专家生成工具。使用 Python 3.10+ 和 PyYAML，参考 https://agentskills.io/specification 。不包含目标客户端或平台授权。
+
+原创部分采用 MIT。项目地址 https://github.com/EnderZhou/agent-skill-publisher 。
+
+各客户端规范和引用范围见 assets/source-records.json。PyYAML 为外部依赖，按其 MIT 许可提供，见 https://github.com/yaml/pyyaml 。
+
+头像使用 OpenAI 图像生成工具制作。产品名称仅用于说明兼容范围，不代表官方背书。

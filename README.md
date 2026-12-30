@@ -4,7 +4,7 @@
 
 选择下表中与客户端导入入口对应的 ZIP。WorkBuddy 专家包内置完整技能及专家头像。
 
-**版本：v1.3.8 · 许可证：MIT · 维护者：周鹏（EnderZhou）**
+**版本：v1.3.9 · 许可证：MIT · 维护者：周鹏（EnderZhou）**
 
 平台与能力简介：为 WorkBuddy、Trae、Codex、Claude Code、Cursor、GitHub Copilot、Hermes 等等平台制作 Skill 技能！把工作经验变成可复用技能，支持 WorkBuddy 专家生成、跨平台适配、打包校验、导入排错与 GitHub 发布。WorkBuddy 支持技能与专家；其余已列平台支持技能适配，其他平台按实际规范评估。
 
@@ -96,3 +96,7 @@ python tools/build_release.py
 欢迎通过 [Issues](https://github.com/EnderZhou/agent-skill-publisher/issues) 提交导入报错和适配反馈。请附脱敏包结构、目标客户端版本、实际错误与期望结果；不要提交令牌、原始企业日志或私有业务文件。
 
 测试方法与证据边界见 [证据与迭代](skill/agent-skill-publisher/references/evidence-and-iteration.md)，可复制的验收提问见 [测试提示词](skill/agent-skill-publisher/references/acceptance-prompts.md)。
+
+## 依赖与权利说明
+
+非官方技能打包与 WorkBuddy 专家生成工具。使用 Python 3.10+ 和 PyYAML，参考 https://agentskills.io/specification 。不包含目标客户端或平台授权。 原创部分采用 MIT。详见 [随包声明](skill/agent-skill-publisher/NOTICE.txt)。发布前运行 `python verify_rights.py 发行包.zip`，逐一检查技能及专家包。
