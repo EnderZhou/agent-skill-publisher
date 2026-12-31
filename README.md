@@ -8,6 +8,12 @@
 
 平台与能力简介：为 WorkBuddy、Trae、Codex、Claude Code、Cursor、GitHub Copilot、Hermes 等等平台制作 Skill 技能！把工作经验变成可复用技能，支持 WorkBuddy 专家生成、跨平台适配、打包校验、导入排错与 GitHub 发布。WorkBuddy 支持技能与专家；其余已列平台支持技能适配，其他平台按实际规范评估。
 
+## 各平台入口
+
+- WorkBuddy 技能 · [多平台Skill技能生成器](https://www.workbuddy.cn/share/asset?shareCode=WRGmtTCoHfcJzGPgmvC7s2&sig=DBuf3T6K_efMXcn0)
+- WorkBuddy 专家 · [多平台技能生成发布专家](https://www.workbuddy.cn/share/asset?shareCode=7EkHqRyYzWVDB4Om8X0c4Z&sig=5GjLJAdg6Hwtm42-)
+- 技能平台 · [SkillHub](https://skillhub.cn/skills/indiv-enderzhou/agent-skill-publisher) · [ClawHub](https://clawhub.ai/enderzhou/agent-skill-publisher-2) · [魔搭 ModelScope](https://www.modelscope.cn/skills/zptxwd/agent-skill-publisher) · [技能派](https://skillpie.cn/skills?skill=agent-skill-publisher) · [千问 AI](https://www.qianwenai.com/hub/skills/@user_cg48t/agent-skill-publisher) · [虾评（试用版）](https://xiaping.coze.com/skill/aeb1abf7-c088-4292-af08-eac3c0594f1b)
+
 ## 能做什么
 
 - 从经验提炼技能，划清适用范围，按需组织参考资料与脚本。
